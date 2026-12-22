@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {ArrowUpRight,Blocks,Braces,Cloud,Gamepad2,PanelsTopLeft,PenTool,Plus,Smartphone,Wrench,type LucideIcon} from 'lucide-react';
+import {ArrowUpRight,Blocks,Braces,Cloud,Gamepad2,Headset,PanelsTopLeft,PenTool,Plus,Smartphone,Wrench,type LucideIcon} from 'lucide-react';
 import {list,textFields,type Content} from '@/lib/content';
 import styles from './services.module.css';
 
@@ -25,9 +25,13 @@ const offers:Record<string,Offer>={
     example:['/games/quizzyfox','Explore the QuizzyFox screens']
   },
   'game-development':{
-    icon:Gamepad2,color:'#5634a2',goal:'Turn a game idea into a playable experience.',
+    icon:Gamepad2,color:'#5634a2',goal:'Turn your idea into a playable 2D or 3D game.',
     reason:'We built LudoLion for friends sharing a phone and for players competing online. Those modes need different turn controls and feedback. We can help you test the rules and pacing of your game before adding more modes.',
     example:['/games/ludolion','Explore LudoLion']
+  },
+  'ar-vr-development':{
+    icon:Headset,color:'#006b78',goal:'Let people try a product or explore a space in 3D.',
+    reason:'With augmented reality (AR), customers can use a phone camera to see how a product fits in their room. With virtual reality (VR), they can walk through a space using a headset. We design the controls and test the experience on the devices your audience uses.'
   },
   'cloud-backend':{
     icon:Cloud,color:'#125979',goal:'Keep your product running as usage grows.',
