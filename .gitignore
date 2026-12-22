@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+.npm-cache/
+.local-test/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.next-dev/
+
+frontend/out/

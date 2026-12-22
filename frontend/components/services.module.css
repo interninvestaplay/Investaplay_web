@@ -1,0 +1,50 @@
+.hero,.detail header{background:#100e20;color:white}
+.hero>div{display:flex;align-items:center;justify-content:space-between;padding-block:clamp(42px,5vw,80px);gap:5vw}
+.hero svg{width:36%;flex:none}
+.hero h1,.detail h1{font-size:clamp(3rem,7.6vw,7.6rem);line-height:1;margin:0}
+.hero h1 span{color:#9381ff}
+.hero p,.detail header p{max-width:50ch;font-size:clamp(1rem,1.4vw,1.3rem);line-height:1.55;color:#dedcea;margin:1.2rem 0 0}
+.index{padding-block:clamp(42px,5vw,88px) 90px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.bar h2{font-size:clamp(1.6rem,3vw,3rem);margin:0}
+.bar a,.reason a,.detail header a{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.bar svg,.reason svg{width:18px;height:18px}
+.directory{border-top:1px solid #cccad6}
+.directory details{padding:0;border-bottom:1px solid #cccad6}
+.directory summary{display:grid;grid-template-columns:40px 1.3fr 1fr 36px;gap:2vw;align-items:center;padding:clamp(20px,2vw,32px) 2vw;list-style:none;transition:background-color .2s,color .2s}
+.directory summary::-webkit-details-marker{display:none}
+.directory summary span{font:700 clamp(1.35rem,2.1vw,2.1rem)/1.13 var(--display);letter-spacing:-.04em}
+.directory summary small{font:500 clamp(.9rem,1.1vw,1.05rem)/1.5 var(--body);max-width:39ch}
+.directory summary svg{width:32px;height:32px;stroke-width:1.6;color:var(--tone)}
+.directory summary .toggle{width:36px;height:36px;border:1px solid currentColor;border-radius:50%;padding:7px;transition:transform .2s}
+.directory details[open] .toggle{transform:rotate(45deg)}
+.directory details[open] summary,.directory summary:focus-visible{background:var(--tone);color:white}
+.directory details[open] summary svg,.directory summary:focus-visible svg{color:inherit}
+.directory summary:focus-visible{outline:3px solid #161320;outline-offset:3px}
+@media(hover:hover){
+ .directory summary:hover{background:var(--tone);color:white}
+ .directory summary:hover svg{color:inherit}
+}
+.reason{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,6vw,92px);padding:clamp(26px,3vw,52px) 5vw;background:color-mix(in srgb,var(--tone) 6%,white);color:#141124}
+.reason h3,.reason h2{font-size:clamp(1.35rem,2vw,2rem);letter-spacing:-.035em;margin:0 0 14px}
+.reason p{line-height:1.7;max-width:56ch}
+.reason ul{display:grid;gap:5px;margin:0 0 20px;list-style:disc;padding-left:19px}
+.reason li::marker,.reason a{color:var(--tone)}
+.reason .action{background:var(--tone);color:white;padding:12px 18px;border-radius:6px;text-decoration:none}
+.detail header{background:var(--tone);padding-block:clamp(38px,5vw,74px)}
+.detail header svg{display:block;width:52px;height:52px;margin:36px 0 18px}
+.detail h1{max-width:20ch;font-size:clamp(2.6rem,6vw,6.5rem);overflow-wrap:anywhere}
+.detail header p{color:white}
+.detail .reason{padding:clamp(40px,6vw,88px) 0;background:transparent}
+@media(max-width:760px){
+ .hero svg{display:none}
+ .directory summary{grid-template-columns:26px 1fr 30px;gap:8px 12px;padding:20px 12px}
+ .directory summary svg{width:24px;height:24px}
+ .directory summary small{grid-column:2}
+ .directory summary .toggle{grid-column:3;grid-row:1;width:30px;height:30px;padding:5px}
+ .reason{grid-template-columns:1fr;padding:24px 18px}
+}
+@media(prefers-reduced-motion:reduce){.directory summary,.directory summary .toggle{transition:none}}
+
+.more{padding-bottom:70px}
+.more h2{font-size:clamp(1.6rem,3vw,3rem);margin-bottom:24px}

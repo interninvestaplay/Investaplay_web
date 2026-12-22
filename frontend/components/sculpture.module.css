@@ -1,0 +1,35 @@
+.stage{grid-column:2;grid-row:1/4;position:relative;align-self:center;justify-self:center;width:min(95%,550px);isolation:isolate}
+.stage:before{content:"";position:absolute;inset:6%;background:radial-gradient(ellipse,#3668ff33,transparent 68%);z-index:-1}
+.stage svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 20px 24px #03001980)}
+.symbol,.play,.tip,.arch{transform-box:fill-box;transform-origin:center}
+.shine{opacity:0}
+.stage{perspective:1050px}
+.control,.trace{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .control{position:absolute;right:0;bottom:0;display:grid;place-items:center;width:40px;height:40px;border:1px solid #ffffff50;border-radius:50%;background:#100f2080;color:#eeeaff}
+ .control:hover,.control:focus-visible{background:#49368c;outline-color:white}
+ .tilt{transition:transform .45s ease-out;transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg))}
+ .stage svg{animation:floatLogo 6s 1.3s ease-in-out infinite}
+ .stage:before{animation:halo 4s 1s ease-in-out infinite}
+ .arch{animation:arrive .95s cubic-bezier(.2,.85,.25,1) both}
+ .tip{animation:lock .78s .35s cubic-bezier(.2,.85,.25,1.12) both, lift 4s 1.4s ease-in-out infinite}
+ .play{animation:slide .85s .48s cubic-bezier(.2,.85,.25,1.12) both, pulse 4s 1.4s ease-in-out infinite}
+ .shine{animation:sweep 6s 1.38s ease-in-out infinite}
+ .trace{display:block;opacity:0;animation:edge 6s 2.8s ease-in-out infinite}
+ .stage[data-paused=true] .tilt{transform:none}
+ .stage[data-paused=true] *,.stage[data-paused=true]:before{animation-play-state:paused}
+}
+@keyframes floatLogo{
+ 0%,100%{transform:translateY(0) rotateY(0)}
+ 28%{transform:translateY(-3%) rotateY(-10deg) rotateX(5deg)}
+ 70%{transform:translateY(1%) rotateY(10deg) rotateX(-4deg)}
+}
+@keyframes halo{50%{transform:scale(1.15);opacity:.65}}
+@keyframes lift{50%{translate:0 -2px}}
+@keyframes pulse{0%,60%,100%{scale:1}25%{scale:1.095}42%{scale:1.025}}
+@keyframes edge{0%{opacity:0;stroke-dashoffset:26}6%,40%{opacity:1}54%,100%{opacity:0;stroke-dashoffset:-525}}
+@keyframes arrive{from{opacity:0;transform:translateY(14px) scale(.8) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes lock{from{opacity:0;transform:translate(14px,-32px) rotate(25deg)}to{opacity:1;transform:none}}
+@keyframes slide{from{opacity:0;transform:translate(-36px,12px) scale(.7)}to{opacity:1;transform:none}}
+@keyframes sweep{0%{opacity:0}5%,18%{opacity:.8}25%,100%{opacity:0;transform:translateX(210px)}}
+@media(max-width:950px){.stage{order:3;width:min(65vw,320px);margin:12px auto 0}}
