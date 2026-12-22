@@ -8,10 +8,11 @@
 .links{gap:24px;flex-wrap:wrap;margin-top:10px}
 .links a:first-child{padding:13px 20px;border-radius:6px;background:#e4deff;color:#171331}
 .page a:not(.role):hover{text-decoration:underline;text-underline-offset:5px}
-.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1vw,16px);padding-block:5%}
-.photos img{width:100%;aspect-ratio:1/1.75;height:auto;object-fit:cover;filter:grayscale(1);border-radius:4px}
-.photos img:nth-child(2){translate:0 -9%;object-position:55% 20%}
-.photos img:last-child{translate:0 6%;object-position:60% center}
+.photos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1vw,16px);padding-block:5%}
+.photos img{width:100%;aspect-ratio:1/1.75;height:auto;object-fit:cover;border-radius:4px}
+.photos img:nth-child(2){translate:0 -9%;object-position:center}
+.photos img:nth-child(3){object-position:55% 20%}
+.photos img:nth-child(4){translate:0 6%;object-position:60% center}
 .roles{scroll-margin-top:84px;padding-block:clamp(40px,5vw,76px)}
 .page h2{font-size:clamp(2rem,4vw,4rem);margin:0}
 .page h3{font-size:clamp(1.6rem,2.8vw,3rem);margin:.25em 0 0}

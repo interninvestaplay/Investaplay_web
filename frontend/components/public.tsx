@@ -9,6 +9,33 @@ import {safeUrl,textFields} from '@/lib/content';
 export function Cta({href,children,ghost=false}:{href:string;children:React.ReactNode;ghost?:boolean}) {
   return <Link className={'button'+(ghost?' ghost':'')} href={href}>{children} <ArrowUpRight size={16}/></Link>;
 }
+export function StudioStats() {
+  return <section className="wrap" aria-label="Studio track record">
+    <div className="studio-stats">
+      <div className="studio-reach">
+        <h2 className="mono">Our track record</h2>
+        <Link href="/about/#why-us">How we work <ArrowUpRight size={17}/></Link>
+      </div>
+      <div className="studio-deliveries">
+        <Link href="/portfolio/terracrest-property-search/">
+          <div><strong>50<span>+</span></strong>
+            <p>Premium websites delivered worldwide</p>
+            <small>Explore Terracrest Properties <ArrowUpRight size={16}/></small>
+          </div>
+          <div className="studio-sample"><Image src="/work/buy.webp" width={1440} height={900} alt=""/></div>
+        </Link>
+        <Link href="/portfolio/ludolion/">
+          <div><strong>6</strong>
+            <p>Apps delivered</p>
+            <small>Explore LudoLion <ArrowUpRight size={16}/></small>
+          </div>
+          <div className="studio-sample studio-screens">{[2,3].map(n=><Image key={n} src={'/ludolion/'+n+'.webp'} width={337} height={592} alt=""/>)}</div>
+        </Link>
+      </div>
+    </div>
+  </section>;
+}
+
 export function PlayzyFoxLogo() {
   return <div className="fox-art">
     <picture>
@@ -45,7 +72,7 @@ export function JsonLd({value}:{value:Record<string,unknown>}) {
 
 const coreTeam = [
   {name:'Rajesh Chaudhary', linkedin:'https://www.linkedin.com/in/rajeshchaudhary12/', role:'CEO & Founder', photo:'/team/rajesh.webp', position:'50% 50%'},
-  {name:'Rohit Kumar', linkedin:'https://www.linkedin.com/in/rohit-kumar-51749b175/', role:'Lead Senior Developer', photo:'/team/rohit.webp', position:'50% 45%'},
+  {name:'Rohit Kumar', linkedin:'https://www.linkedin.com/in/rohit-kumar-51749b175/', role:'Lead Software Developer', photo:'/team/rohit.webp', position:'50% 45%'},
   {name:'Vishal Yadav', linkedin:'https://www.linkedin.com/in/vishal-yadav-050b39188/', role:'Senior Unity Developer', photo:'/team/vishal.webp', position:'50% 10%'},
   {name:'Najmul Ansari', linkedin:'https://www.linkedin.com/in/niet-najmul071/', role:'Developer & Designer', photo:'/team/najmul.webp', position:'50% 42%'},
   {name:'Manish Pandey', linkedin:'https://www.linkedin.com/in/manish-pandey-22b200250/', role:'Software Developer', photo:'/team/manish.webp', position:'50% 25%'},

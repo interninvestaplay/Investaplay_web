@@ -33,3 +33,4 @@
 @keyframes slide{from{opacity:0;transform:translate(-36px,12px) scale(.7)}to{opacity:1;transform:none}}
 @keyframes sweep{0%{opacity:0}5%,18%{opacity:.8}25%,100%{opacity:0;transform:translateX(210px)}}
 @media(max-width:950px){.stage{order:3;width:min(65vw,320px);margin:12px auto 0}}
+.stage:after{content:"";position:absolute;inset:3%;border:1px solid #b7b1ff30;border-radius:50%;box-shadow:0 0 0 28px #a79fff06,0 0 0 29px #a79fff14;z-index:-1;pointer-events:none;mask-image:linear-gradient(130deg,#000,transparent 42%,#000)}

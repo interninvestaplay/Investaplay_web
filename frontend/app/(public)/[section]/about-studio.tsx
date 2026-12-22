@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import {ArrowDown,ArrowUpRight} from 'lucide-react';
 import {entry,list} from '@/lib/content';
-import {Cta,RichText,Team} from '@/components/public';
+import {Cta,RichText,StudioStats,Team} from '@/components/public';
 import styles from './about.module.css';
 
 export default function AboutStudio(){
@@ -22,6 +22,7 @@ export default function AboutStudio(){
           </div>
         </div>
       </header>
+      <StudioStats/>
       <div className="wrap"><Team items={list('TEAM')} detailed/></div>
     </div>
     <section id="why-us" className={'wrap '+styles.story}>

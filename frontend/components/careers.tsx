@@ -36,7 +36,7 @@ export function Careers({jobs,categories,search,category,uploads}:{jobs:Content[
           </div>
         </div>
         <div className={styles.photos} aria-hidden="true">
-          {['rohit','vishal','manish'].map(name=><Image key={name} src={'/team/'+name+'.webp'} width={600} height={900} alt="" priority/>)}
+          {['rajesh','rohit','vishal','manish','najmul'].map(name=><Image key={name} src={'/team/'+name+'.webp'} width={600} height={900} alt="" priority/>)}
         </div>
       </div>
     </header>
