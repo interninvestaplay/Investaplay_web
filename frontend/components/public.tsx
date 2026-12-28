@@ -1,3 +1,4 @@
+import {projectUrl} from '@/lib/destinations';
 import {isMediaUrl} from '@/lib/api';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -7,41 +8,13 @@ import {ArrowUpRight} from 'lucide-react';
 import {safeUrl,textFields} from '@/lib/content';
 
 export function Cta({href,children,ghost=false}:{href:string;children:React.ReactNode;ghost?:boolean}) {
-  return <Link className={'button'+(ghost?' ghost':'')} href={href}>{children} <ArrowUpRight size={16}/></Link>;
+  return <Link className={ghost?'studio-action':'button'} href={href}>{children} <ArrowUpRight size={16}/></Link>;
 }
-export function StudioStats() {
-  return <section className="wrap" aria-label="Studio track record">
-    <div className="studio-stats">
-      <div className="studio-reach">
-        <h2 className="mono">Our track record</h2>
-        <Link href="/about/#why-us">How we work <ArrowUpRight size={17}/></Link>
-      </div>
-      <div className="studio-deliveries">
-        <Link href="/portfolio/terracrest-property-search/">
-          <div><strong>50<span>+</span></strong>
-            <p>Premium websites delivered worldwide</p>
-            <small>Explore Terracrest Properties <ArrowUpRight size={16}/></small>
-          </div>
-          <div className="studio-sample"><Image src="/work/buy.webp" width={1440} height={900} alt=""/></div>
-        </Link>
-        <Link href="/portfolio/ludolion/">
-          <div><strong>6</strong>
-            <p>Apps delivered</p>
-            <small>Explore LudoLion <ArrowUpRight size={16}/></small>
-          </div>
-          <div className="studio-sample studio-screens">{[2,3].map(n=><Image key={n} src={'/ludolion/'+n+'.webp'} width={337} height={592} alt=""/>)}</div>
-        </Link>
-      </div>
-    </div>
-  </section>;
-}
-
-export function PlayzyFoxLogo() {
+export function PlayzyFoxLogo({priority=false}:{priority?:boolean}={}) {
   return <div className="fox-art">
     <picture>
-      <source type="image/webp" srcSet="/playzyfox-800.webp 800w, /playzyfox.webp 1774w" sizes="(max-width:820px) 92vw, 50vw"/>
-      <Image src="/playzyfox.webp" alt="PlayzyFox" width={1774} height={887} unoptimized/>
-    </picture>
+        <Image src="/playzyfox-800.webp" alt="PlayzyFox" width={800} height={400} unoptimized priority={priority}/>
+      </picture>
   </div>;
 }
 export function Intro({label,title,summary}:{label:React.ReactNode;title:string;summary?:string}) {
@@ -55,7 +28,8 @@ export {ServiceList as Services} from './services';
 export function Cards({items,collection}:{items:Content[];collection:string}) {
   return <div className="card-grid">{items.map(item=>{
     const fields=textFields(item.fields);
-    return <Link key={item.id} href={'/'+collection+'/'+item.slug} className={'editorial-card '+(collection==='games'?item.slug:'')}>
+    const url=collection==='portfolio'?projectUrl(item):undefined;
+    return <Link key={item.id} href={url||'/'+collection+'/'+item.slug} target={url?.startsWith('https:')?'_blank':undefined} rel={url?'noopener noreferrer':undefined} className={'editorial-card '+(collection==='games'?item.slug:'')}>
       {collection==='games'?<div className="game-emblem" aria-hidden="true">{item.slug==='ludolion'?'♜':item.slug==='quizzyfox'?'?':'♣'}</div>:
       fields.image&&isMediaUrl(fields.image)?<Image className="card-image" src={fields.image} alt={fields.imageAlt||item.title} width={800} height={500} sizes="(max-width: 670px) 100vw, 33vw"/>:null}
       <span className="mono">{item.category}</span><h3>{item.title}</h3><p>{item.summary}</p><ArrowUpRight size={24}/>
@@ -96,11 +70,15 @@ export function Team({items,detailed=false}:{items:Content[];detailed?:boolean})
       const uploaded=isMediaUrl(fields.image||'');
       const src=uploaded?fields.image:photo;
       const linkedin=safeUrl(fields.linkedin,['linkedin.com','www.linkedin.com'])||profileLinkedIn;
-      return <article key={name} tabIndex={src?0:undefined} aria-label={name}>
+      return <article key={name} aria-label={name}>
+        <div className="team-portrait" tabIndex={0} role="group" aria-label={name}>
         {src ? <Image unoptimized src={src} alt={uploaded&&fields.imageAlt||name} width={640} height={640} style={{objectPosition:uploaded?undefined:position}}/>
           : <div className="portrait-initials" aria-hidden="true">{name.trim().split(/\s+/).slice(0,2).map(word=>word[0]).join('')}</div>}
-        <h3>{name}</h3>
-        <strong>{fields.role||member?.category||role}</strong>
+          <div className="team-caption">
+            <h3>{name}</h3>
+            <strong>{fields.role||member?.category||role}</strong>
+          </div>
+        </div>
         {linkedin&&<p><a className="text-link" href={linkedin} aria-label={name+" on LinkedIn"}>
           <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
             <rect width="24" height="24" rx="1.8" fill="#0A66C2"/>

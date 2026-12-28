@@ -1,0 +1,12 @@
+﻿.frame{position:relative;isolation:isolate;width:100%;min-width:0;overflow:hidden;border-radius:8px}
+.frame>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity .24s}
+.frame>video.ready{opacity:1}
+.frame>button>span,.frame>a>span{z-index:2}
+.frame .toggle{position:absolute;bottom:10px;right:10px;z-index:3;display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid #fff7;border-radius:50%;background:#0b0b20e6;color:white}
+.frame .toggle:hover{background:#4d36b0}
+.frame .toggle:focus-visible{outline:3px solid white;outline-offset:-5px}
+.frame:focus-within{box-shadow:0 0 0 3px #8067ea}
+@media(prefers-reduced-motion:reduce){.frame>video{transition:none}}
+
+/* Keep playback above the full-card link. */
+:global(.project-entry) .frame{isolation:auto}

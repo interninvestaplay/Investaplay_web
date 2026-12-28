@@ -12,10 +12,11 @@ const services = [
   ['api-integration','API and System Integration','Engineer','Connect the tools your business already runs on.','APIs,Third-party integrations,Data migration'],
   ['maintenance','Product Maintenance and Support','Care','Ongoing improvements and support after launch.','Updates,Security patching,Performance'],
 ];
+const rummySummary='Draw a card, choose what to discard and arrange your hand into sets and sequences in RummyBee, our mobile rummy game.';
 const games = [
   ['ludolion','LudoLion','Social & Board Gaming',ludoLionSummary],
   ['quizzyfox','QuizzyFox','Knowledge & Interactive Experiences','Challenge friends, practice against an AI bot or join the daily quiz to climb the leaderboard.'],
-  ['rummybee','RummyBee','Digital Card Gaming','Emerald and gold concept.'],
+  ['rummybee','RummyBee','Digital Card Gaming',rummySummary],
 ];
 
 const questions=[
@@ -31,7 +32,7 @@ function row(kind:string,slug:string,title:string,category:string,summary:string
 }
 export const catalog=[
   row('PAGE','about','Investaplay Studios','',
-    'We design and build websites, apps and custom software for clients. We also developed, launched and still manage every game in the PlayzyFox family.'),
+    'We build websites, apps and custom software for clients like Terracrest Properties. Under our own label, PlayzyFox, we make and run mobile games including LudoLion and QuizzyFox.'),
   row('PAGE','privacy','Privacy Policy','',
     'How Investaplay Studios handles information on this website.',
     {},[],
@@ -51,12 +52,14 @@ export const catalog=[
   ...games.map(([slug,title,category,summary])=>row('GAME',slug,title,category,summary)),
   ...questions.map(([slug,title,summary])=>row('FAQ',slug,title,'Support',summary)),
   row('PROJECT','ludolion','LudoLion','Gaming',ludoLionSummary,{services:'game-development,mobile-apps',technologies:'Unity'}),
+  row('PROJECT','quizzyfox','QuizzyFox','Gaming','Challenge friends to a timed quiz or practice against an AI opponent.',{services:'game-development,mobile-apps'}),
+  row('PROJECT','rummybee','RummyBee','Gaming',rummySummary,{services:'game-development,mobile-apps'}),
   row('PROJECT','terracrest-property-search','Terracrest | Buy, Sell & Rent','Real Estate',
     'A property search website for people looking to buy, sell or rent a home.',
     {client:'Terracrest Properties',services:'web-development',external:'https://terracrestproperties.in/'}),
   row('PROJECT','terracrest-project-revival','Terracrest | Land & Partnerships','Real Estate',
     'A website for landowners and developers exploring land sales, joint ventures and stalled project revival.',
     {client:'Terracrest Properties',services:'web-development',external:'https://www.terracrestproperties.com/'}),
-  row('PROJECT','studio-site','Studio website','Technology','A responsive portfolio for our games and services.',{services:'web-development,ui-ux-design',technologies:'Next.js, Three.js'}),
+  row('PROJECT','studio-site','Studio website','Technology','A responsive portfolio for our games and services.',{services:'web-development,ui-ux-design',technologies:'Next.js, SVG'}),
   row('ARTICLE','board-design','Designing for small screens','Design','How we test a game board for readability.',{author:'Studio team'},['mobile','games'],'<p>Start with the smallest phone you support. Draw the board at actual size, then cover a piece with your thumb. Can you still see where it can move? Highlight those spaces before the player starts dragging.</p>'),
 ];

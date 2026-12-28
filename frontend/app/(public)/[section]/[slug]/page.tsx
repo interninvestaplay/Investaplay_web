@@ -1,3 +1,4 @@
+import {ArrowUpRight,ArrowDown,ArrowLeft} from 'lucide-react';
 import {CareerDetail} from '@/components/careers';
 import {ServicePage} from '@/components/services';
 import {quizzyFoxIcon,quizzyFoxQr,quizzyFoxScreenshots,quizzyFoxStoreUrl} from '@/lib/quizzyfox';
@@ -9,7 +10,8 @@ import {notFound} from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import {entry,kinds,list,safeUrl,settings,siteOrigin,textFields,type Collection} from '@/lib/content';
-import {Cards,Cta,DetailFields,Intro,JsonLd,RichText} from '@/components/public';
+import {GameGallery} from '@/components/game-gallery';
+import {Cards,DetailFields,Intro,JsonLd,RichText} from '@/components/public';
 import {ManageBooking} from '@/components/forms';
 import {GamePreview} from '@/components/interactions';
 import {ludoLionIcon,ludoLionQr,ludoLionScreenshots,ludoLionStoreUrl,ludoLionSummary} from '@/lib/ludolion';
@@ -60,18 +62,13 @@ export default async function Detail({params}:Props) {
   const trailer=safeUrl(fields.trailer);
   return <>
     {game?<div className={'game-hero dark '+slug}><div className="wrap game-top" data-reveal>
-      <div>{quiz&&<Image src={quizzyFoxIcon} width={116} height={116} alt="QuizzyFox app icon" unoptimized/>}{ludoLion&&<Image className="ludolion-icon" src={ludoLionIcon} alt="LudoLion app icon" width={100} height={100} unoptimized/>}<span className="mono eyebrow">{item.category||'PlayzyFox'}</span><h1 className="display">{item.title}<span className="dot">.</span></h1>{(!bee||item.summary!=="Emerald and gold concept.")&&<p className="lead">{ludoLion&&item.summary==="Royal navy and gold concept."?ludoLionSummary:item.summary}</p>}{bee&&<RummyCountdown/>}{(!bee||fields.status)&&<p className="mono">{status}</p>}<div className="actions"><StoreButtons play={play} apple={apple} showAppleSoon={ludoLion||quiz}/><Cta href="/support" ghost>Player support</Cta></div>
-      {((ludoLion&&play===ludoLionStoreUrl)||(quiz&&play===quizzyFoxStoreUrl))&&<figure className="ludolion-qr"><a href={play} aria-label={'Open '+item.title+' on Google Play'}><Image src={quiz?quizzyFoxQr:ludoLionQr} alt={'QR code for '+item.title+' on Google Play'} width={132} height={132} unoptimized/></a><figcaption>Scan to open Google Play</figcaption></figure>}
+      <div className="game-info"><div className="game-id">{quiz&&<Image src={quizzyFoxIcon} width={116} height={116} alt="QuizzyFox app icon" unoptimized/>}{ludoLion&&<Image className="ludolion-icon" src={ludoLionIcon} alt="LudoLion app icon" width={100} height={100} unoptimized/>}<span className="mono eyebrow">{item.category||'PlayzyFox'}</span></div><h1 className="display">{item.title}<span className="dot">.</span></h1>{<p className="lead">{ludoLion&&item.summary==="Royal navy and gold concept."?ludoLionSummary:item.summary}</p>}{bee&&<RummyCountdown/>}{!bee&&!play&&!apple&&<p className="mono">{status}</p>}<StoreButtons play={play} apple={apple} showAppleSoon={status==="Live"&&(ludoLion||quiz)}/>
+      {((ludoLion&&play===ludoLionStoreUrl)||(quiz&&play===quizzyFoxStoreUrl))&&<figure className="ludolion-qr"><a href={play} aria-label={'Open '+item.title+' on Google Play'}><Image src={quiz?quizzyFoxQr:ludoLionQr} alt={'QR code for '+item.title+' on Google Play'} width={132} height={132} unoptimized/></a><figcaption>Scan with your Android phone<br/>to open Google Play.</figcaption></figure>}
+      <div className="game-help">{screens&&<a className="studio-action" href="#app-screens">View screenshots <ArrowDown/></a>}<Link className="studio-action" href="/support">Player support <ArrowUpRight/></Link></div>
       </div>
       {quiz?<Image className="ludolion-feature-screen" src={quizzyFoxScreenshots[0].src} width={720} height={1600} alt="QuizzyFox home screen" unoptimized priority/>:bee?<RummySplash/>:ludoLion?<Image className="ludolion-feature-screen" src={ludoLionScreenshots[1].src} width={337} height={592} alt="LudoLion main menu" unoptimized priority/>:<div className="game-preview-stage"><GamePreview slug={slug} title={item.title}/></div>}
     </div></div>:<Intro label={item.category||section} title={item.title} summary={item.summary}/> }
-    {screens&&<section className="wrap section" aria-labelledby="app-screens">
-      <h2 id="app-screens">App screenshots</h2>
-      <div className="ludolion-screens" data-game={slug}>{screens.map(({src,width,height,caption})=><figure key={src}>
-        <a href={src} aria-label={'View '+item.title+' '+caption.toLowerCase()}><Image src={src} width={width} height={height} alt={item.title+' '+caption.toLowerCase()} unoptimized/></a>
-        <figcaption>{caption}</figcaption>
-      </figure>)}</div>
-    </section>}
+    {screens&&<GameGallery screens={screens} title={item.title}/> }
     <section className="wrap section body-section">
     {bee&&<div className={"game-preview-stage "+slug}><GamePreview slug={slug} title={item.title}/></div>}
     {kind==='ARTICLE'&&<p className="mono">{fields.author&&fields.author+' · '}{Math.max(1,Math.ceil(item.body.replace(/<[^>]+>/g,' ').split(/\s+/).length/220))} minute read</p>}
@@ -83,7 +80,7 @@ export default async function Detail({params}:Props) {
     {fields.faq&&<details><summary>Frequently asked questions</summary><p>{fields.faq}</p></details>}
     {kind==='ARTICLE'&&<a className="text-link" href={'mailto:?subject='+encodeURIComponent(item.title)+'&body='+encodeURIComponent(new URL('/insights/'+slug,siteOrigin()).href)}>Share by email ↗</a>}
     {related.length>0&&<div className="section"><h2>More to explore.</h2><Cards items={related} collection={section}/></div>}
-    <Link className="text-link" href={'/'+section}>Back to {section} ↗</Link>
+    <Link className="studio-action leading-icon" href={'/'+section}><ArrowLeft/> Back to {section}</Link>
     </section>
     {(game||kind==='ARTICLE')&&<JsonLd value={{'@context':'https://schema.org','@type':game?'SoftwareApplication':'Article',name:item.title,headline:item.title,description:item.summary,...(game?{applicationCategory:'GameApplication'}:{datePublished:(item.publishAt||item.createdAt)})}}/>}
   </>;

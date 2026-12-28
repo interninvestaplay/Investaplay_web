@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="32 30 104 111" width="104" height="111">
+  <defs><linearGradient id="arch-face" x1="0" y1="0" x2=".85" y2="1">
+          <stop stop-color="#23e1ff"/><stop offset=".34" stop-color="#279dff"/>
+          <stop offset=".72" stop-color="#644eff"/><stop offset="1" stop-color="#ba53ff"/>
+        </linearGradient>
+        <linearGradient id="tip-face" x2=".3" y2="1">
+          <stop stop-color="#f5c4ff"/><stop offset="1" stop-color="#7843ff"/>
+        </linearGradient>
+        <linearGradient id="play-face" x2=".28" y2="1">
+          <stop stop-color="#162892"/><stop offset=".58" stop-color="#066cda"/><stop offset="1" stop-color="#15f3ff"/>
+        </linearGradient>
+        </defs>
+  <path fill="url(#arch-face)" d="M60 128 C66 128 66 137 59 139 C41 145 27 129 35 111 L68 41 C74 27 93 27 99 41 L132 111 C141 132 119 149 103 136 Q99 133 97 124 C94 117 104 114 107 119 L110 124 C114 131 125 127 121 117 L89 47 C87 41 80 41 78 47 L46 117 Q42 128 53 128 Z"/>
+  <path fill="url(#tip-face)" d="M81 56 Q83 52 86 56 L98 83 Q100 89 94 87 L77 76 Q74 74 76 69 Z"/>
+  <path fill="url(#play-face)" d="M68 86 Q68 79 74 82 L101 100 Q106 103 101 106 L74 125 Q68 128 68 121 Z"/>
+</svg>

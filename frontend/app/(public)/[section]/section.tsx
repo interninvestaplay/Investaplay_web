@@ -1,8 +1,9 @@
 'use client';
 import {Careers} from '@/components/careers';
-import {WorkGrid} from '@/components/work-grid';
+import {useState} from 'react';
+import {isApp,WorkGrid} from '@/components/work-grid';
 import {useQuery} from '@/lib/use-query';
-import {siteConfig} from '@/lib/content';
+import {businessEmail,siteConfig} from '@/lib/content';
 import Link from 'next/link';
 import {Mail,Clock} from 'lucide-react';
 import {entry,kinds,list,safeUrl,settings,textFields,type Collection} from '@/lib/content';
@@ -12,6 +13,7 @@ import {PublicForm} from '@/components/forms';
 
 export default function Section({section,title}:{section:string;title:[string,string]}) {
   const query=useQuery();
+  const [medium,setMedium]=useState('All work');
   const item=entry('PAGE',section),site=settings();
   const config=textFields(site?.fields??null);
   const [label,heading]=title;
@@ -28,24 +30,35 @@ export default function Section({section,title}:{section:string;title:[string,st
   const timezone=(()=>{try{return new Intl.DateTimeFormat('en',{timeZone:config.timeZone||'Asia/Kolkata'}).resolvedOptions().timeZone;}catch{return 'Asia/Kolkata';}})();
   const work=section==='portfolio';
 
+  const groups={
+    'All work':filtered,
+    Websites:filtered.filter(row=>!isApp(row)),
+    Apps:filtered.filter(isApp),
+  };
+  const projects=groups[medium as keyof typeof groups];
   const filters=collection&&['portfolio','insights'].includes(section)&&(<form key={JSON.stringify(query)} className="filter" action={'/'+section}>
       <label>Search<input name="q" defaultValue={search}/></label><label>{section==='portfolio'?'Industry':'Category'}<select name="category" defaultValue={category}><option value="">All</option>{categories.map(label=><option key={label}>{label}</option>)}</select></label>
       {section==='portfolio'&&<label>Service<select name="service" defaultValue={service}><option value="">All</option>{(list('SERVICE')).map(row=><option key={row.id} value={row.slug}>{row.title}</option>)}</select></label>}{section==='insights'&&<label>Tag<select name="tag" defaultValue={tag}><option value="">All</option>{Array.from(new Set((list('ARTICLE')).flatMap(row=>row.tags))).map(value=><option key={value}>{value}</option>)}</select></label>}<button className="button">Filter</button>{work&&<Link href="/portfolio">Reset</Link>}</form>);
-  return <div className={section==='games'?'dark':work?'work-page':''}>{section==='games'&&<PlayzyFoxLogo/>}{work?<header className="wrap studio-heading">
-    <div><span className="mono eyebrow">Our work</span>
-      <h1>Selected work<span className="dot">.</span></h1>
-    </div>
-    <p>Explore the websites we launch for clients and the games we build and run ourselves.</p>
-  </header>:<Intro label={section==='games'?null:label} title={item?.title||heading} summary={item?.summary}/>}
+  return <div className={section==='games'?'dark games-library':work?'work-page':''}>{section==='games'?<header className="wrap library-intro">
+    <div><h1>Our games</h1><p>Set up a private Ludo room, take on a quiz bot or see when RummyBee launches.</p></div>
+    <PlayzyFoxLogo priority/>
+  </header>:work?<header className="wrap studio-heading">
+    <h1>Our work<span className="dot">.</span></h1>
+    <p>Explore our websites and mobile games, from Terracrest property search to QuizzyFox battles.</p>
+  </header>:<Intro label={label} title={item?.title||heading} summary={item?.summary}/>}
   <section className="wrap section body-section">
     {item?.body&&<RichText html={item.body}/>}
-    {work?<details className="work-tools" open={!!(search||category||service)}>
+    {work?<><div className="project-tabs" role="group" aria-label="Project type">
+      {Object.entries(groups).map(([name,rows])=><button type="button" key={name} aria-pressed={medium===name} onClick={()=>setMedium(name)}>{name} <span>{rows.length}</span></button>)}
+    </div><details className="work-tools" open={!!(search||category||service)}>
       <summary>Filter projects</summary>{filters}
-    </details>:filters}
-    {collection&&['portfolio','games','insights'].includes(section)&&(filtered.length?(work?<WorkGrid items={filtered}/>:section==='games'?<ProductPanels items={filtered}/>:<Cards items={filtered} collection={section}/>):<p>{'No published entries match this search.'}</p>)}
+    </details>
+    {projects.length?<WorkGrid items={projects}/>:<p role="status">No projects match these filters. <Link href="/portfolio/" onClick={()=>setMedium('All work')}>Show all work</Link></p>}
+    </>:filters}
+    {collection&&['games','insights'].includes(section)&&(filtered.length?(section==='games'?<ProductPanels items={filtered}/>:<Cards items={filtered} collection={section}/>):<p>{'No published entries match this search.'}</p>)}
     {section==='support'&&<>{all.map(row=><details key={row.id}><summary>{row.title}</summary><p>{row.summary}</p><RichText html={row.body}/></details>)}<Cta href="/contact">Contact support</Cta></>}
     {section==='contact'&&(()=>{
-      const contactEmail=config.email||'investaplay@gmail.com';
+      const contactEmail=businessEmail();
       return <div className="split contact-split">
         <div className="contact-channels">
           <div className="contact-card">
@@ -65,7 +78,7 @@ export default function Section({section,title}:{section:string;title:[string,st
           </div>
           <div className="contact-links">
             <Cta href="/booking" ghost>Book a consultation</Cta>
-            <Link className="text-link" href="/support">Player support ↗</Link>
+            <Cta href="/support" ghost>Player support</Cta>
             {safeUrl(config.whatsapp,['wa.me','api.whatsapp.com'])&&<a className="text-link" href={safeUrl(config.whatsapp,['wa.me','api.whatsapp.com'])}>WhatsApp ↗</a>}
             {safeUrl(config.social)&&<a className="text-link" href={safeUrl(config.social)}>Social profile ↗</a>}
           </div>

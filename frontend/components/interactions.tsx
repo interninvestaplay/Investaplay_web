@@ -30,29 +30,6 @@ export function PublicMotion() {
     return ()=>{observer.disconnect();clearTimeout(timer);};
   },[path]);
   useEffect(()=>{
-    const query=matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
-    const root=document.querySelector('.studio-public');
-    if(!root)return;
-    function move(event:Event){
-      if(!query.matches)return;
-      const e=event as PointerEvent;
-      const button=(e.target as Element).closest<HTMLElement>('a.button:not(.nav-cta)');
-      if(!button)return;
-      const r=button.getBoundingClientRect();
-      button.style.setProperty('--magnet-x',((e.clientX-r.left-r.width/2)*.11)+'px');
-      button.style.setProperty('--magnet-y',((e.clientY-r.top-r.height/2)*.19)+'px');
-    }
-    function out(event:Event){
-      const e=event as PointerEvent;
-      const button=(e.target as Element).closest<HTMLElement>('a.button');
-      if(!button||(e.relatedTarget instanceof Node&&button.contains(e.relatedTarget)))return;
-      button.style.removeProperty('--magnet-x');button.style.removeProperty('--magnet-y');
-    }
-    root.addEventListener('pointermove',move,{passive:true});
-    root.addEventListener('pointerout',out,{passive:true});
-    return ()=>{root.removeEventListener('pointermove',move);root.removeEventListener('pointerout',out);};
-  },[]);
-  useEffect(()=>{
     function update(){
       const range=document.documentElement.scrollHeight-window.innerHeight;
       const fraction=range>0?Math.max(0,Math.min(1,window.scrollY/range)):0;

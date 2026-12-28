@@ -1,5 +1,6 @@
+import {gameDestinations} from '@/lib/destinations';
 import Link from 'next/link';
-import {ArrowUpRight,Blocks,Braces,Cloud,Gamepad2,Headset,PanelsTopLeft,PenTool,Plus,Smartphone,Wrench,type LucideIcon} from 'lucide-react';
+import {ArrowLeft,ArrowUpRight,Blocks,Braces,Cloud,Gamepad2,Headset,PanelsTopLeft,PenTool,Plus,Smartphone,Wrench,type LucideIcon} from 'lucide-react';
 import {list,textFields,type Content} from '@/lib/content';
 import styles from './services.module.css';
 
@@ -12,7 +13,7 @@ const offers:Record<string,Offer>={
   'mobile-apps':{
     icon:Smartphone,color:'#0855a5',goal:'Take your app from the first screen to the app store.',
     reason:'We built, released and still manage QuizzyFox. That experience shapes how we plan your app, from the first session on a small screen to testing an update for people who already use it.',
-    example:['/games/quizzyfox','See QuizzyFox']
+    example:[gameDestinations.quizzyfox,'See QuizzyFox']
   },
   'web-development':{
     icon:PanelsTopLeft,color:'#006453',goal:'Help visitors find what they need and take the next step.',
@@ -22,12 +23,12 @@ const offers:Record<string,Offer>={
   'ui-ux-design':{
     icon:PenTool,color:'#873369',goal:'Test how a product works before you build it.',
     reason:'Our designers and developers work through the same screens together. We can prototype a complete task, including empty screens and error messages, so you can spot confusing steps before development begins.',
-    example:['/games/quizzyfox','Explore the QuizzyFox screens']
+    example:[gameDestinations.quizzyfox,'QuizzyFox on Google Play']
   },
   'game-development':{
     icon:Gamepad2,color:'#5634a2',goal:'Turn your idea into a playable 2D or 3D game.',
     reason:'We built LudoLion for friends sharing a phone and for players competing online. Those modes need different turn controls and feedback. We can help you test the rules and pacing of your game before adding more modes.',
-    example:['/games/ludolion','Explore LudoLion']
+    example:[gameDestinations.ludolion,'Explore LudoLion']
   },
   'ar-vr-development':{
     icon:Headset,color:'#006b78',goal:'Let people try a product or explore a space in 3D.',
@@ -55,12 +56,12 @@ function Reason({item,full=false}:{item:Content;full?:boolean}){
     <div>
       <Heading>Why choose us?</Heading>
       <p>{reason}</p>
-      {example&&<Link href={example[0]}>{example[1]} <ArrowUpRight/></Link>}
+      {example&&<Link className="studio-action" href={example[0]} target={example[0].startsWith('https:')?'_blank':undefined} rel="noopener noreferrer">{example[1]} <ArrowUpRight/></Link>}
     </div>
     <div>
       <Heading>What we cover</Heading>
       <ul>{textFields(item.fields).capabilities?.split(',').map(label=><li key={label}>{label}</li>)}</ul>
-      <Link className={styles.action} href={full?'/contact?service='+item.slug:'/services/'+item.slug}>
+      <Link className="studio-action" href={full?'/contact?service='+item.slug:'/services/'+item.slug}>
         {full?'Discuss your project':'Explore service'} <ArrowUpRight/>
       </Link>
     </div>
@@ -98,7 +99,7 @@ export function ServicesPage({items}:{items:Content[]}){
       </div>
     </header>
     <section className={'wrap '+styles.index}>
-      <div className={styles.bar}><h2>Explore our services</h2><Link href="/portfolio">View our work <ArrowUpRight/></Link></div>
+      <div className={styles.bar}><h2>Explore our services</h2><Link className="studio-action" href="/portfolio">View our work <ArrowUpRight/></Link></div>
       <ServiceList items={items}/>
     </section>
   </>;
@@ -111,7 +112,7 @@ export function ServicePage({item}:{item:Content}){
   const related=list('SERVICE','',item.category).filter(row=>row.slug!==item.slug);
   return <div className={styles.detail} style={{'--tone':offer.color} as React.CSSProperties}>
     <header><div className="wrap">
-      <Link href="/services">All services</Link>
+      <Link className="studio-action on-dark leading-icon" href="/services"><ArrowLeft/> All services</Link>
       <Icon aria-hidden="true"/>
       <h1>{item.title}</h1><p>{offer.goal}</p>
     </div></header>

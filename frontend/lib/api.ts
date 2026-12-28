@@ -43,9 +43,3 @@ export const updateFactor:(action:string,data:FormData)=>Promise<{secret?:string
 }
 export const checkIntegration:(feature:string)=>Promise<string>=async()=>'Offline demo';
 export const searchReport:(data:FormData)=>Promise<SearchRow[]>=async()=>[];
-
-export async function unwrap<T>(response:Response,fallback:string):Promise<T>{
-  const result=await response.json();
-  if(!response.ok)throw new Error(result.error||fallback);
-  return result.data;
-}

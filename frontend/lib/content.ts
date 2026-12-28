@@ -19,6 +19,8 @@ export const siteConfig=()=>({site:settings(),uploads:true,analytics:false});
 export const textFields = (value: unknown) => Object.fromEntries(
   Object.entries(value && typeof value === 'object' && !Array.isArray(value) ? value : {}).filter((pair): pair is [string,string] => typeof pair[1] === 'string')
 );
+export const businessEmail=()=>textFields(settings()?.fields??null).email||'info@investaplay.com';
+
 const defaultSiteOrigin = 'https://investaplay.com';
 
 export function siteOrigin(): string {

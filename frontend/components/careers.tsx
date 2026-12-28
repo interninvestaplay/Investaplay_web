@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import {ArrowDown,ArrowUpRight,MapPin,SlidersHorizontal} from 'lucide-react';
+import {ArrowLeft,ArrowDown,ArrowUpRight,MapPin,SlidersHorizontal} from 'lucide-react';
 import {textFields,type Content} from '@/lib/content';
 import {PublicForm} from './forms';
 import {RichText} from './public';
@@ -12,7 +12,7 @@ function Application({job}:{job?:Content}){
       <span className="mono eyebrow">Applications</span>
       <h2>{job?'Your application':'General enquiries'}</h2>
       <p>Pick one project you know well. Tell us what you worked on, a decision you made and what changed as a result.</p>
-      <Link href="/portfolio">Explore our projects <ArrowUpRight size={17}/></Link>
+      <Link className="studio-action" href="/portfolio">Explore our projects <ArrowUpRight size={17}/></Link>
     </div>
     <details>
       <summary>Preview the application form</summary>
@@ -31,8 +31,8 @@ export function Careers({jobs,categories,search,category,uploads}:{jobs:Content[
           <h1>Work with us<span>.</span></h1>
           <p>We build software for clients and run our own mobile games. Meet the people behind the studio and explore the work we do.</p>
           <div className={styles.links}>
-            <a href="#roles">Explore roles <ArrowDown size={18}/></a>
-            <Link href="/about#team">Meet the team <ArrowUpRight size={18}/></Link>
+            <a className="studio-action on-dark" href="#roles">Explore roles <ArrowDown size={18}/></a>
+            <Link className="studio-action on-dark" href="/about#team">Meet the team <ArrowUpRight size={18}/></Link>
           </div>
         </div>
         <div className={styles.photos} aria-hidden="true">
@@ -74,7 +74,7 @@ export function CareerDetail({job,uploads}:{job:Content;uploads:boolean}){
   const fields=textFields(job.fields);
   return <div className={styles.page}>
     <header className={styles.hero}><div className="wrap">
-      <div><Link href="/careers/#roles">Back to careers</Link>
+      <div><Link className="studio-action on-dark leading-icon" href="/careers/#roles"><ArrowLeft/> Back to careers</Link>
         <h1>{job.title}<span>.</span></h1>
         <p>{job.category} {fields.location&&' / '+fields.location} {fields.employment&&' / '+fields.employment}</p>
       </div>
@@ -87,7 +87,7 @@ export function CareerDetail({job,uploads}:{job:Content;uploads:boolean}){
       {job.slug==='unity-developer'&&<section className={styles.roles}>
         <h2>Inside the work</h2>
         <p>Take LudoLion. Friends can share a phone or play online. A Unity developer working on a game like this needs to show whose turn it is, keep the board in sync and make each move easy to follow on a small screen.</p>
-        <Link href="/games/ludolion">Explore LudoLion <ArrowUpRight size={17}/></Link>
+        <Link className="studio-action" href="/games/ludolion">Explore LudoLion <ArrowUpRight size={17}/></Link>
       </section>}
       {uploads?<Application job={job}/>:<Link href="/contact">Ask about this role</Link>}
     </div>

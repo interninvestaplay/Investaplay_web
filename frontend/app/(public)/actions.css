@@ -1,0 +1,115 @@
+/* Section links share one footprint on light and dark surfaces. */
+.studio-public a.studio-action {
+  --action-ink: #231a45;
+  --action-surface: #f1eefc;
+  --action-border: #d3caef;
+  --action-tile: #563abe;
+  --action-arrow: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 46px;
+  flex-shrink: 0;
+  padding: 7px 8px 7px 17px;
+  border: 1px solid var(--action-border);
+  border-radius: 12px;
+  background: var(--action-surface);
+  color: var(--action-ink);
+  font: 650 1rem/1.35 var(--body);
+  letter-spacing: -0.012em;
+  text-decoration: none;
+  transition:
+    background-color 0.22s,
+    border-color 0.22s,
+    color 0.22s;
+}
+.studio-public :is(.dark, .hero) a.studio-action,
+.studio-public a.studio-action.on-dark {
+  --action-ink: #fff;
+  --action-surface: #ffffff0f;
+  --action-border: #ffffff57;
+  --action-tile: #d9ceff;
+  --action-arrow: #251a50;
+}
+.studio-public a.studio-action > svg {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  padding: 6px;
+  margin: 0;
+  background: var(--action-tile);
+  color: var(--action-arrow);
+  border-radius: 7px;
+  stroke-width: 2.1;
+  transition:
+    background-color 0.22s,
+    color 0.22s;
+}
+.studio-public a.studio-action.leading-icon {
+  padding-inline: 8px 17px;
+}
+.studio-public a.studio-action:focus-visible {
+  outline: 3px solid #9077ff;
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  .studio-public a.studio-action:hover {
+    background: #5035b5;
+    color: white;
+    text-decoration: none;
+    border-color: #5035b5;
+  }
+  .studio-public a.studio-action:hover > svg {
+    background: white;
+    color: #4831a3;
+  }
+  .studio-public :is(.dark, .hero) a.studio-action:hover,
+  .studio-public a.studio-action.on-dark:hover {
+    background: #f2edff;
+    color: #19122d;
+    border-color: #f2edff;
+  }
+  .studio-public :is(.dark, .hero) a.studio-action:hover > svg,
+  .studio-public a.studio-action.on-dark:hover > svg {
+    background: #5438b8;
+    color: white;
+  }
+}
+.studio-public a.studio-action:active {
+  box-shadow: inset 0 0 0 2px #a08af9;
+}
+.studio-home .team-links {
+  gap: 12px;
+}
+@media (max-width: 740px) {
+  .studio-public a.studio-action {
+    min-height: 44px;
+    padding: 7px 7px 7px 12px;
+    gap: 9px;
+    font-size: 0.86rem;
+  }
+  .studio-public a.studio-action > svg {
+    width: 28px;
+    height: 28px;
+  }
+  .studio-home .home-services .section-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .studio-home .home-work .section-head {
+    row-gap: 16px;
+  }
+}
+@media (max-width: 410px) {
+  .studio-home .team-links,
+  .game-help {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .studio-home .team-links a.studio-action,
+  .game-help a.studio-action {
+    width: 100%;
+  }
+}

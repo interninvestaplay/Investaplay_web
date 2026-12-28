@@ -30,9 +30,9 @@
 .reason p{line-height:1.7;max-width:56ch}
 .reason ul{display:grid;gap:5px;margin:0 0 20px;list-style:disc;padding-left:19px}
 .reason li::marker,.reason a{color:var(--tone)}
-.reason .action{background:var(--tone);color:white;padding:12px 18px;border-radius:6px;text-decoration:none}
+.reason p + a{margin-top:18px}
 .detail header{background:var(--tone);padding-block:clamp(38px,5vw,74px)}
-.detail header svg{display:block;width:52px;height:52px;margin:36px 0 18px}
+.detail header div>svg{display:block;width:52px;height:52px;margin:36px 0 18px}
 .detail h1{max-width:20ch;font-size:clamp(2.6rem,6vw,6.5rem);overflow-wrap:anywhere}
 .detail header p{color:white}
 .detail .reason{padding:clamp(40px,6vw,88px) 0;background:transparent}

@@ -1,15 +1,17 @@
 import {quizzyFoxIcon,quizzyFoxStoreUrl} from '@/lib/quizzyfox';
 import {RummyCountdown,RummySplash} from '@/components/rummy-launch';
 import type {Content} from '@/lib/content';
-import {Cta} from './public';
+import Link from 'next/link';
+import {ArrowUpRight} from 'lucide-react';
 import Image from 'next/image';
 import {ludoLionIcon,ludoLionStoreUrl,ludoLionSummary} from '@/lib/ludolion';
 import {StoreButtons} from './store-badges';
 
 export function ProductPanels({items,showcase=false}:{items:Content[];showcase?:boolean}) {
-  return <div className="product-panels">{items.map((item,i)=><article key={item.id} className={'product-panel '+item.slug} data-reveal="">
+  return <div className="product-panels">{items.map((item,i)=><article id={showcase?undefined:item.slug} key={item.id} className={'product-panel '+item.slug} data-reveal="">
     <div className="product-copy">{!showcase&&<span className="mono">{String(i+1).padStart(2,'0')} / {item.category}</span>}
-      <h3>{item.title}</h3>{item.slug==='rummybee'?<RummyCountdown/>:<p>{item.slug==="ludolion"&&item.summary==="Royal navy and gold concept."?ludoLionSummary:item.summary}</p>}<Cta href={'/games/'+item.slug} ghost>Explore {item.title}</Cta>{(item.slug==="quizzyfox"||item.slug==="ludolion")&&<div className="actions"><StoreButtons play={item.slug==="quizzyfox"?quizzyFoxStoreUrl:ludoLionStoreUrl} showAppleSoon/></div>}
+      <h3>{item.title}</h3>{item.slug==='rummybee'?<RummyCountdown/>:<p>{item.slug==="ludolion"&&item.summary==="Royal navy and gold concept."?ludoLionSummary:item.summary}</p>}{(item.slug==="quizzyfox"||item.slug==="ludolion")&&<StoreButtons play={item.slug==="quizzyfox"?quizzyFoxStoreUrl:ludoLionStoreUrl} showAppleSoon/>}
+      <Link className="game-more studio-action" href={'/games/'+item.slug+'/'}>Explore {item.title} <ArrowUpRight size={17}/></Link>
     </div><div className="product-visual">{showcase&&['ludolion','quizzyfox'].includes(item.slug)?<GameScreens slug={item.slug} title={item.title}/>:item.slug==="rummybee"?<RummySplash/>:item.slug==="ludolion"?<div className="product-stage"><Image className="ludolion-panel-icon" src={ludoLionIcon} alt="LudoLion app icon" width={260} height={260} unoptimized/></div>:item.slug==="quizzyfox"?<div className="product-stage"><Image src={quizzyFoxIcon} width={192} height={192} alt="QuizzyFox app icon" unoptimized/></div>:null}</div>
   </article>)}</div>;
 }
