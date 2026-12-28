@@ -35,8 +35,10 @@ test('siteOrigin reads valid HTTP(S) env URLs and falls back safely',()=>{
 
 test('list and entry filter catalog records accurately',()=>{
   const services=list(kinds.services);
-  assert.equal(services.length,8);
-  assert.equal(list(kinds.services,'','Build').length,3);
+  assert.deepEqual(services,catalog.filter(item=>item.kind==='SERVICE'));
+  assert.deepEqual(list(kinds.services,'','Build').map(item=>item.slug).sort(),[
+    'ar-vr-development','custom-software','mobile-apps','web-development',
+  ]);
   assert.equal(list(kinds.games,'ludolion').length,1);
   assert.equal(list(kinds.services,'','',2,3).length,3);
   assert.equal(entry(kinds.games,'ludolion')?.title,'LudoLion');

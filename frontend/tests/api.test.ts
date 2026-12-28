@@ -57,7 +57,7 @@ test('dashboard returns filtered content and overview stats',()=>{
   const services=dashboard({view:'content',q:'',filter:'SERVICE',edit:'',page:'1'});
   assert.equal(services.view,'content');
   if(services.view==='content'){
-    assert.equal(services.rows.length,8);
+    assert.equal(services.rows.length,9);
     assert.ok(services.rows.every(row=>row.kind==='SERVICE'));
   }
 });
