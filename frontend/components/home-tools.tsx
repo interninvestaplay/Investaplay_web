@@ -1,5 +1,6 @@
 ﻿'use client';
 
+import {prepareDraft} from '@/lib/email-draft';
 import {useRef,useState,type ReactNode} from 'react';
 import {ArrowUpRight,ChevronLeft,ChevronRight} from 'lucide-react';
 import Link from 'next/link';
@@ -50,14 +51,13 @@ export function TeamRail({children}:{children:ReactNode}){
 }
 
 export function ProjectDraft({email,services}:{email:string;services:string[]}){
-  const [draft,setDraft]=useState('');
-  return <form className="project-draft" onChange={()=>setDraft('')} onSubmit={e=>{
+  const [draft,setDraft]=useState<ReturnType<typeof prepareDraft>>();
+  return <form className="project-draft" onChange={()=>setDraft(undefined)} onSubmit={e=>{
     e.preventDefault();
     const values=new FormData(e.currentTarget);
     const subject='Project enquiry - '+values.get('service');
-    const body=[subject,'',values.get('description'),'','From: '+values.get('name'),'Reply to: '+values.get('email')].join('\n');
-    setDraft(body);
-    window.location.href='mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    const body=[values.get('description'),'','From: '+values.get('name'),'Reply to: '+values.get('email')].join('\n');
+    setDraft(prepareDraft(email,subject,body));
   }}>
     <div className="form-grid">
       <label>Your name<input required name="name" autoComplete="name" maxLength={80}/></label>
@@ -67,8 +67,8 @@ export function ProjectDraft({email,services}:{email:string;services:string[]}){
     <label>Project brief<textarea name="description" required maxLength={700} rows={3} placeholder="What should people be able to do? Include a timeline or budget if you have one."/></label>
     <div className="draft-actions">
       <button type="submit" className="button">Prepare email <ArrowUpRight size={18}/></button>
-      <small>Review and send in your email app. <Link href="/privacy/">Privacy policy</Link></small>
+      <small>Review and send in your email app. <Link href="/play/privacy-policy/">Privacy policy</Link></small>
     </div>
-    {draft&&<details open><summary>Email app didn’t open?</summary><p>Copy this brief into an email to {email}. Attach any files before sending.</p><pre>{draft}</pre></details>}
+    {draft&&<details open><summary role="status">{draft.manual?'Brief too long to open automatically. Copy and send it manually.':'Email app did not open?'}</summary><p>Copy this brief into an email to {email}. Attach any files before sending.</p><pre>{draft.text}</pre></details>}
   </form>;
 }

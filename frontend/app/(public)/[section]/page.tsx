@@ -1,3 +1,4 @@
+import {descriptions,pageMeta} from '@/lib/seo';
 import type {Metadata} from 'next';
 import {ServicesPage} from '@/components/services';
 import {entry,list} from '@/lib/content';
@@ -13,9 +14,8 @@ const titles:Record<string,[string,string]> = {
   careers:['Careers','Build your next chapter with us'],
   insights:['Insights','Notes from the studio'],
   contact:['Contact the studio','Have something ambitious in mind?'],
-  booking:['Consultation','Make time for the next step'],
+  booking:['Consultation','Request a consultation'],
   support:['FAQ and player support','How can we help?'],
-  privacy:['Legal','Privacy policy'],
   terms:['Legal','Terms and conditions'],
   maintenance:['Studio update','Scheduled maintenance'],
 };
@@ -25,8 +25,8 @@ export async function generateMetadata({params}:Props):Promise<Metadata> {
   if(!Object.hasOwn(titles,section))return {};
   const item=await entry('PAGE',section);
   const title=item?.seoTitle||(section==='about'?'About the studio':item?.title)||titles[section][0];
-  const description=item?.seoDescription||item?.summary||undefined;
-  return {title,description,alternates:{canonical:'/'+section},openGraph:{title,description},robots:section==='maintenance'?{index:false,follow:false}:undefined};
+  const description=item?.seoDescription||item?.summary||descriptions[section];
+  return {...pageMeta('/'+section+'/',title,description),robots:section==='maintenance'?{index:false,follow:false}:undefined};
 }
 export function generateStaticParams(){return Object.keys(titles).map(section=>({section}));}
 export default async function Page({params}:Props){

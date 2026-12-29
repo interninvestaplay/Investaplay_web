@@ -29,7 +29,7 @@ export async function generateMetadata():Promise<Metadata> {
   const site=await settings();
   const config=textFields(site?.fields??null);
   const brand=config.brand&&config.brand!=='Investaplay Studio'?config.brand:studioName;
-  return {title:{default:site?.seoTitle||brand+' — Build Beyond Ordinary',template:'%s | '+brand},description:site?.seoDescription||undefined};
+  return {title:{default:site?.seoTitle||brand+' — Build Beyond Ordinary',template:'%s | '+brand},...(site?.seoDescription && {description:site.seoDescription})};
 }
 export default async function PublicLayout({children}:{children:React.ReactNode}) {
   const config=textFields((await settings())?.fields??null);

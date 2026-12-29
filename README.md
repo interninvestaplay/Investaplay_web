@@ -10,7 +10,7 @@ Built with **Next.js 15 (App Router)**, **React 19**, **TypeScript**, and **Tail
 
 - **Framework**: Next.js 15.5 (`output: 'export'`, `trailingSlash: true`, `images: { unoptimized: true }`)
 - **UI & Graphics**: React 19, Tailwind CSS 4, Lucide icons, SVG and CSS animations
-- **Forms & Utilities**: `react-hook-form`, `sanitize-html`, `recharts`, `jspdf`
+- Forms use native HTML validation. Rich text uses `sanitize-html` and admin charts use `recharts`.
 - **Container Runtime**: Node.js 22 (build stage) → Nginx Alpine (`frontend/Dockerfile`)
 - **CI**: GitHub Actions (`.github/workflows/ci.yml`) running `npm ci`, `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` on Node.js 22
 
@@ -68,7 +68,7 @@ This exports the static site to `frontend/out/` and serves it via `frontend/prev
 
 ## Environment Configuration
 
-No runtime environment variables are required. Canonical URLs, `robots.txt`, `sitemap.xml`, OpenGraph `metadataBase`, and JSON-LD structured data read `NEXT_PUBLIC_SITE_URL` or `SITE_URL` at **build time** (falling back to `https://investaplay.com` if unset).
+No runtime environment variables are required. Production SEO uses the first valid HTTPS domain from `PRODUCTION_SITE_URL`, `NEXT_PUBLIC_SITE_URL` or `SITE_URL` at build time. Local addresses and IPs are skipped. The fallback is `https://investaplay.com`.
 
 Copy `frontend/.env.example` to `frontend/.env` and set your production origin before building:
 
@@ -78,10 +78,11 @@ SITE_URL=https://investaplay.com
 
 ---
 
-## Content & Demo Mode
+## Content and forms
 
-- **Site Content**: Managed in `frontend/lib/catalog.ts` (services, portfolio projects, games, FAQs, articles, and legal pages `/privacy` and `/terms`), along with `frontend/lib/ludolion.ts` and `frontend/lib/quizzyfox.ts`. Rebuild after editing to regenerate static routes.
-- **Simulated Forms & Admin Demo**: Because the site is a static export with no backend database, public forms (`enquiry`, `booking`, `application`), consultation slot generation, project estimator, assistant replies (`frontend/lib/api.ts`), and the `/admin` workspace (`frontend/lib/dashboard.ts`) operate in local demonstration mode and do not persist data.
+Edit services, projects, games, FAQs, articles and studio terms in `frontend/lib/catalog.ts`. Player policies including the original privacy policy live in `frontend/lib/player-pages.json`. Rebuild and deploy after edits or when a scheduled publication becomes due. Static exports include published entries at build time. Keep confidential drafts outside the client bundle.
+
+Public forms prepare email drafts for visitors to review and send. The assistant uses local FAQ replies. Admin source is retained for future integration and has no public route.
 
 ---
 
@@ -89,7 +90,7 @@ SITE_URL=https://investaplay.com
 
 ### Option 1: Static Hosting / CDN (Recommended)
 
-1. Set `SITE_URL` (or `NEXT_PUBLIC_SITE_URL`) to your canonical HTTPS origin.
+1. Set `PRODUCTION_SITE_URL` to your canonical HTTPS origin.
 2. Build the static bundle:
    ```bash
    cd frontend

@@ -1,0 +1,120 @@
+.stage {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1/4;
+  align-self: center;
+  justify-self: center;
+  width: 108%;
+  max-width: 680px;
+  min-width: 0;
+  padding: 6% 0;
+  z-index: 2;
+}
+.network {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.mark {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.badge {
+  position: absolute;
+  bottom: 2%;
+  left: 4%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #ffffff30;
+  background: #0d0c24d9;
+  color: #f6f5ff;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+.badge span {
+  color: #b7a9ff;
+  font-size: 0.72rem;
+}
+.mark .float {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    scale 0.32s ease,
+    filter 0.32s ease;
+}
+.mark:hover .float {
+  scale: 1.16;
+  filter: drop-shadow(0 0 9px #a5bdff9c);
+}
+
+.control {
+  position: absolute;
+  bottom: 1%;
+  right: 5%;
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: white;
+  background: #09081b66;
+}
+.control:hover {
+  background: #39304d;
+}
+.control:focus-visible {
+  outline: 2px solid #acdfff;
+  outline-offset: 3px;
+}
+:global(.hero):has(.stage[data-paused='true']) :global(.snowfall span),
+.stage[data-paused='true'] .network * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .packet {
+    animation: flow linear infinite;
+  }
+  .float {
+    animation: drift 5s ease-in-out infinite;
+  }
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+@keyframes drift {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@media (max-width: 950px) {
+  .stage {
+    order: 3;
+    margin: 28px auto 0;
+    width: min(100%, 490px);
+    padding: 0;
+  }
+  .control {
+    bottom: -5%;
+    right: 0;
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .control,
+  .packet {
+    display: none;
+  }
+  .mark .float {
+    transition: none;
+  }
+}

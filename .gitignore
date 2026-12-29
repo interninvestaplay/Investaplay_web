@@ -12,3 +12,5 @@ playwright-report/
 .next-dev/
 
 frontend/out/
+
+.next-dev-3001/

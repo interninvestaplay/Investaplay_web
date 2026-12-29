@@ -67,7 +67,6 @@
   border-bottom: 1px solid #c1adff;
   padding-bottom: 4px;
 }
-.play-art,
 .paper-art {
   position: relative;
   display: grid;
@@ -76,7 +75,6 @@
   isolation: isolate;
   pointer-events: none;
 }
-.play-art:before,
 .paper-art:before {
   content: '';
   position: absolute;
@@ -87,24 +85,6 @@
   box-shadow:
     0 0 0 42px #ada5ff0c,
     0 0 0 92px #ada5ff0a;
-}
-.play-art img {
-  position: absolute;
-  width: 45%;
-  max-width: 220px;
-  top: 15%;
-  left: 9%;
-  border: 5px solid #0b0a1e;
-  border-radius: 12% / 6%;
-  transform: rotate(-11deg);
-  box-shadow:
-    0 0 0 1px #a6a6dc,
-    0 24px 44px #09042788;
-}
-.play-art img + img {
-  top: 26%;
-  left: 49%;
-  transform: rotate(10deg);
 }
 .paper-art > div {
   width: clamp(135px, 13vw, 182px);
@@ -146,12 +126,8 @@
   width: 65%;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .play-art img,
   .paper-art > div {
     animation: player-arrive 0.75s cubic-bezier(0.2, 0.7, 0.3, 1) both;
-  }
-  .play-art img + img {
-    animation-delay: 0.1s;
   }
 }
 @keyframes player-arrive {
@@ -294,8 +270,7 @@
   font-weight: 700;
   color: #191532;
 }
-.reader dl,
-.studio-titles {
+.reader dl {
   display: flex;
   justify-content: space-between;
   gap: 24px;
@@ -330,27 +305,6 @@
 .player-request input[type='checkbox'] {
   width: auto;
 }
-.studio-titles a {
-  display: flex;
-  align-items: center;
-  gap: clamp(20px, 4vw, 64px);
-  padding-block: 32px;
-  border-bottom: 1px solid var(--rule);
-}
-.studio-titles a {
-  gap: 16px;
-  font: 600 1.5rem var(--display);
-  flex: 1 1 260px;
-}
-.studio-titles img {
-  width: 78px;
-  height: 78px;
-  border-radius: 16px;
-  object-fit: cover;
-}
-.studio-titles svg {
-  margin-left: auto;
-}
 @media (max-width: 800px) {
   .reader.indexed {
     display: block;
@@ -365,14 +319,6 @@
   .player-banner .wrap {
     grid-template-columns: 1fr;
     min-height: 0;
-  }
-  .play-art {
-    height: 175px;
-    width: 310px;
-    justify-self: center;
-  }
-  .play-art img {
-    top: 4%;
   }
   .paper-art {
     display: none;
@@ -415,72 +361,5 @@
 @media (max-width: 800px) {
   .player-tabs a[aria-current] {
     order: -1;
-  }
-}
-
-.launch-art {
-  padding-block: 24px;
-}
-.launch-art .bee-splash {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-}
-.launch-details {
-  max-width: 54ch;
-  margin: auto;
-  font-size: 1.15rem;
-}
-.launch-details .bee-clock span {
-  background: #291432;
-}
-.game-directory a {
-  display: grid;
-  grid-template-columns: 90px 1fr auto;
-  align-items: center;
-  gap: clamp(18px, 4vw, 56px);
-  padding: 28px 0;
-  border-bottom: 1px solid var(--rule);
-}
-.game-directory img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 18%;
-}
-.game-directory h2 {
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
-  margin: 0;
-}
-.game-directory p {
-  max-width: 64ch;
-  color: #514e62;
-  margin: 0.55em 0;
-}
-.game-directory strong,
-.game-directory a:hover h2,
-.player-page .studio-social a {
-  color: var(--purple);
-}
-.game-directory a > svg {
-  width: 22px;
-}
-@media (max-width: 800px) {
-  .game-directory a {
-    grid-template-columns: 54px 1fr;
-    align-items: start;
-    position: relative;
-  }
-  .game-directory a > svg {
-    position: absolute;
-    right: 0;
-    top: 30px;
-  }
-  .game-directory h2 {
-    padding-right: 24px;
-  }
-  .launch-art {
-    padding: 0 0 26px;
   }
 }

@@ -1707,3 +1707,6 @@
     font-size: 0.94rem;
   }
 }
+
+.people-grid .member-link{display:block;color:inherit;text-decoration:none}
+.people-grid .member-link:hover h3,.people-grid .member-link:focus-visible h3{text-decoration:underline;text-underline-offset:.2em}

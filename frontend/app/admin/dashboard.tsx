@@ -24,17 +24,18 @@ function Pager({view,q,filter,page,more}:{view:string;q:string;filter:string;pag
 const empty=<p>No records found.</p>;
 const date=(value:string)=>new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(new Date(value))+' IST';
 
+function administrationConnected(){return false;}
 export default function Admin(){
   const search=Object.fromEntries(useSearchParams());
   const view=query(search,'view')||'overview',q=query(search,'q'),filter=query(search,'filter');
   const page=Math.min(1000,Math.max(1,Number.parseInt(query(search,'page'))||1));
   const edit=query(search,'edit');
-  if(typeof window==='undefined'||sessionStorage.getItem('demo')!=='true'||query(search,'recovery'))return <main id="main" className="wrap admin-login"><Link className="brand" href="/"><StudioWordmark/></Link><h1>Studio administration.</h1><p>Local demo. Use a sample email and dummy password. Changes are not saved.</p><Login recovery={query(search,'recovery')}/></main>;
+  if(!administrationConnected())return <main id="main"><Login recovery={query(search,'recovery')}/></main>;
   const unread=0, data=dashboard({view,q,filter,edit,page:String(page)});
   return <main id="main" className="admin-shell">
     <aside className="admin-side"><Link className="brand" href="/"><StudioWordmark/></Link><details open><summary>Studio navigation</summary><nav aria-label="Admin navigation">{navigation.map(([key,label])=><Link className={key===view?'active':''} key={key} href={'/admin?view='+key}>{label}{key==='notifications'&&unread>0?' ('+unread+')':''}</Link>)}</nav></details><ActionForm action="logout" label="Sign out"/></aside>
     <section className="admin-main"><span className="mono eyebrow">Administration</span><h1>{navigation.find(([key])=>key===view)?.[1]||'Overview'}</h1>
-      {panel(data,view,q,filter,edit,page,'demo@example.com',query(search,'layout'))}
+      {panel(data,view,q,filter,edit,page,'',query(search,'layout'))}
     </section>
   </main>;
 }

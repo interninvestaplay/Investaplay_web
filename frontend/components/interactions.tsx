@@ -48,7 +48,7 @@ const quizQuestions=[
   {question:'How many sides does a hexagon have?',options:['Five','Six','Seven'],answer:1},
   {question:'Which ocean is the largest?',options:['Atlantic','Indian','Pacific'],answer:2},
 ];
-const sampleHand=['Q♥','K♥','A♥','9♣','7♦'];
+const startingHand=['Q♥','K♥','A♥','9♣','7♦'];
 
 export function GamePreview({slug,title}:{slug:string;title:string}) {
   const [screen,setScreen]=useState(0);
@@ -78,28 +78,30 @@ export function GamePreview({slug,title}:{slug:string;title:string}) {
       {slug==='quizzyfox'&&(screen===0?<div className="quiz"><b>{quiz.question}</b>{quiz.options.map((name,i)=><button key={name} type="button" aria-pressed={answer===i} onClick={()=>{if(answer===null){setAnswer(i);if(i===quiz.answer)setScore(score+1);}}}>{name}</button>)}
         <span role="status">{answer===null?'':answer===quiz.answer?'Correct!':'Not quite.'}</span>{answer!==null&&<button type="button" onClick={nextQuestion}>{question===quizQuestions.length-1?'See score':'Next question'}</button>}</div>:screen===1?<div className="screen-copy">Science · Numbers · Geography</div>:<div className="quiz"><p>Score {score} / {quizQuestions.length}</p><button type="button" onClick={resetQuiz}>Play again</button></div>)}
       {slug==='rummybee'&&(screen===2?<div className="screen-copy">Select three cards of the same suit in sequence on the Table or Hand tab.</div>:<>
-        <div className="rummy-hand">{sampleHand.map((card,i)=><button key={card} aria-pressed={hand.includes(i)} type="button" onClick={()=>{setHand(current=>current.includes(i)?current.filter(index=>index!==i):[...current,i]);setMeld('');}}>{card}</button>)}</div>
+        <div className="rummy-hand">{startingHand.map((card,i)=><button key={card} aria-pressed={hand.includes(i)} type="button" onClick={()=>{setHand(current=>current.includes(i)?current.filter(index=>index!==i):[...current,i]);setMeld('');}}>{card}</button>)}</div>
         <button className="meld-button" type="button" onClick={()=>setMeld(hand.length!==3?'Select exactly three cards.':hand.includes(0)&&hand.includes(1)&&hand.includes(2)?'A clean meld!':'Try three cards in sequence of the same suit.')}>Check meld</button>
         <span className="game-feedback" role="status">{meld}</span>
       </>)}
     </div>
     <div className="preview-buttons">{labels.map((label,i)=><button type="button" key={label} aria-pressed={screen===i} onClick={()=>setScreen(i)}>{label}</button>)}</div>
-    <p className="mono">Concept preview</p>
+
   </div>;
 }
 
 export function Assistant() {
-  const path=usePathname().split('/')[1];
-  const compactChat=!path||path==='about'||path==='services'||path==='careers';
   const [open,setOpen]=useState(false);
   const [answer,setAnswer]=useState('');
   const [busy,setBusy]=useState(false);
   const question=useRef<HTMLInputElement>(null);
-  return <div className="assistant"><button className={compactChat&&!open?'button studio-chat':'button'} title={compactChat&&!open?'Ask the studio':undefined} type="button" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?'Close assistant':compactChat?<><MessageCircle aria-hidden="true"/><span className="sr-only">Ask the studio</span></>:'Ask the studio'}</button>
+  const trigger=useRef<HTMLButtonElement>(null);
+  useEffect(()=>{if(open)question.current?.focus()},[open]);
+  return <div className="assistant" onKeyDown={event=>{
+    if(open&&event.key==='Escape'){setOpen(false);trigger.current?.focus()}
+  }}><button ref={trigger} className={!open?'button studio-chat':'button'} title={!open?'Ask the studio':undefined} type="button" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?'Close assistant':<><MessageCircle aria-hidden="true"/><span className="sr-only">Ask the studio</span></>}</button>
   {open&&<div className="assistant-panel"><p>Ask about services, games or consultations.</p><form onSubmit={async e=>{
     e.preventDefault();setBusy(true);const data=new FormData(e.currentTarget);
     try {setAnswer(await askAssistant(data));}
     catch {setAnswer('The assistant is unavailable. Contact the studio for help.');}
     finally {setBusy(false);}
-  }}><label>Language<select name="language"><option>English</option><option>Hindi</option><option>Hinglish</option></select></label><label>Question<input name="question" ref={question} required minLength={2} maxLength={550}/></label><button className="button" disabled={busy}>{busy?'Sending…':'Send'}</button></form><p role="status">{answer}</p><Link className="text-link" href="/contact">Contact the studio ↗</Link></div>}</div>;
+  }}><label>Language<select name="language" onChange={()=>setAnswer("")}><option>English</option><option>Hindi</option><option>Hinglish</option></select></label><label>Question<input name="question" ref={question} required minLength={2} maxLength={550}/></label><button className="button" disabled={busy}>{busy?'Sending…':'Send'}</button></form><p role="status">{answer}</p><Link className="text-link" href="/contact">Contact the studio ↗</Link></div>}</div>;
 }

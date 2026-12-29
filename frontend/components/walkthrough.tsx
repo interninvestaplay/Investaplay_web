@@ -1,8 +1,13 @@
-﻿'use client';
+'use client';
 
 import {useEffect,useRef,useState,type ReactNode} from 'react';
 import {Pause,Play} from 'lucide-react';
 import styles from './walkthrough.module.css';
+
+type NetworkInformation = EventTarget & {
+  saveData?: boolean;
+  effectiveType?: string;
+};
 
 export function Walkthrough({poster,title,children}:{poster:string;title:string;children:ReactNode}){
   const video=useRef<HTMLVideoElement>(null);
@@ -15,11 +20,17 @@ export function Walkthrough({poster,title,children}:{poster:string;title:string;
     const el=video.current;
     if(!el||failed)return;
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
-    const connection=(navigator as Navigator & {connection?:{saveData?:boolean}}).connection;
+    const connection=(navigator as Navigator & {connection?:NetworkInformation}).connection;
     let visible=false,active=true;
     function sync(){
       if(!el)return;
-      const stop=paused??(motion.matches||connection?.saveData);
+      const slowConnection=Boolean(
+        connection?.saveData||
+        connection?.effectiveType==='slow-2g'||
+        connection?.effectiveType==='2g'||
+        connection?.effectiveType==='3g',
+      );
+      const stop=paused??(motion.matches||slowConnection);
       if(stop||!visible||document.hidden||document.querySelector('dialog[open]')){
         el.pause();
         return;
@@ -36,10 +47,12 @@ export function Walkthrough({poster,title,children}:{poster:string;title:string;
     document.querySelectorAll('dialog').forEach(dialog=>dialogs.observe(dialog,{attributes:true,attributeFilter:['open']}));
     document.addEventListener('visibilitychange',sync);
     motion.addEventListener('change',sync);
+    connection?.addEventListener?.('change',sync);
     return ()=>{
       active=false;observer.disconnect();dialogs.disconnect();el.pause();
       document.removeEventListener('visibilitychange',sync);
       motion.removeEventListener('change',sync);
+      connection?.removeEventListener?.('change',sync);
     };
   },[paused,failed,source]);
 

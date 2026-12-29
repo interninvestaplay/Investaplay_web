@@ -7,7 +7,7 @@ const services = [
   ['web-development','Web Development','Build','Accessible websites and web applications built for speed.','Marketing sites,Web applications,Commerce,Content management'],
   ['ui-ux-design','UI/UX and Product Design','Design','Research-led design for clear, confident digital experiences.','Research,Interface design,Design systems,Prototyping'],
   ['game-development','2D & 3D Game Development','Play','Playable prototypes and full games in 2D and 3D.','2D gameplay,3D environments,Game mechanics,Board games,Card games,Multiplayer'],
-  ['ar-vr-development','AR & VR Development','Build','Augmented reality apps and virtual reality experiences.','Augmented reality (AR),Virtual reality (VR),Interactive 3D demos,Virtual walkthroughs'],
+  ['ar-vr-development','AR & VR Development','Build','Augmented reality apps and virtual reality experiences.','Augmented reality (AR),Virtual reality (VR),Interactive 3D experiences,Virtual walkthroughs'],
   ['cloud-backend','Cloud and Backend Engineering','Engineer','Infrastructure and backend systems designed for reliability.','Databases,Caching,Cloud architecture,Monitoring'],
   ['api-integration','API and System Integration','Engineer','Connect the tools your business already runs on.','APIs,Third-party integrations,Data migration'],
   ['maintenance','Product Maintenance and Support','Care','Ongoing improvements and support after launch.','Updates,Security patching,Performance'],
@@ -21,25 +21,17 @@ const games = [
 
 const questions=[
     ['start-a-project','How do I start a project?','Use the contact form to share your project goals, timeline and estimated budget.'],
-    ['book-a-consultation','How do I book a consultation?','Choose a date and time on the consultation page when availability is listed.'],
+    ['book-a-consultation','How do I book a consultation?','Email your preferred date, time and time zone from the consultation page. The studio will confirm availability by email.'],
     ['find-game-downloads','Where do I find game download links?','Visit the game page. Official store links appear when a game is live and a verified link has been published.'],
   ];
 
 function row(kind:string,slug:string,title:string,category:string,summary:string,fields={},tags:string[]=[],body=''):Content {
-  const date='2026-01-01T00:00:00Z';
   return {id:kind.toLowerCase()+'-'+slug,kind,slug,title,category,summary,fields,tags,body,
-    published:true,position:0,createdAt:date,updatedAt:date,publishAt:null,seoTitle:'',seoDescription:''};
+    published:true,position:0,createdAt:null,updatedAt:null,publishAt:null,seoTitle:'',seoDescription:''};
 }
 export const catalog=[
   row('PAGE','about','Investaplay Studios','',
     'We build websites, apps and custom software for clients like Terracrest Properties. Under our own label, PlayzyFox, we make and run mobile games including LudoLion and QuizzyFox.'),
-  row('PAGE','privacy','Privacy Policy','',
-    'How Investaplay Studios handles information on this website.',
-    {},[],
-    '<h2>Overview</h2><p>Investaplay Studios respects your privacy. This static website is designed to present our engineering services, portfolio, and PlayzyFox games without invasive tracking.</p>'
-    +'<h2>Information you share</h2><p>When you contact us directly by email or other published channels, we use the details you provide solely to respond to your enquiry, prepare project proposals, or coordinate consultations. The interactive forms on this preview site operate in local demonstration mode and do not transmit or store personal data on a server.</p>'
-    +'<h2>Cookies and analytics</h2><p>By default, this site does not set advertising cookies or third-party tracking scripts. Your browser may store temporary session state (such as demo preview flags) strictly in local session storage.</p>'
-    +'<h2>Your rights and contact</h2><p>If you have questions about how your information is handled or wish to request updates or deletion of correspondence, please reach out via our <a href="/contact">contact page</a>.</p>'),
   row('PAGE','terms','Terms and Conditions','',
     'Terms governing the use of the Investaplay Studios website and materials.',
     {},[],

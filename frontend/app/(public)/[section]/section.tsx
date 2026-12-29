@@ -1,6 +1,6 @@
 'use client';
 import {Careers} from '@/components/careers';
-import {useState} from 'react';
+import {Suspense,useState} from 'react';
 import {isApp,WorkGrid} from '@/components/work-grid';
 import {useQuery} from '@/lib/use-query';
 import {businessEmail,siteConfig} from '@/lib/content';
@@ -11,8 +11,17 @@ import {Cards,Cta,PlayzyFoxLogo,Intro,RichText} from '@/components/public';
 import {ProductPanels} from '@/components/product-panels';
 import {PublicForm} from '@/components/forms';
 
-export default function Section({section,title}:{section:string;title:[string,string]}) {
+type Props={section:string;title:[string,string]};
+export default function Section(props:Props) {
+  return <Suspense fallback={<SectionContent {...props} query={{}}/>}>
+    <FilteredSection {...props}/>
+  </Suspense>;
+}
+function FilteredSection(props:Props){
   const query=useQuery();
+  return <SectionContent key={JSON.stringify(query)} {...props} query={query}/>;
+}
+function SectionContent({section,title,query}:Props & {query:Record<string,string>}) {
   const [medium,setMedium]=useState('All work');
   const item=entry('PAGE',section),site=settings();
   const config=textFields(site?.fields??null);
@@ -38,9 +47,9 @@ export default function Section({section,title}:{section:string;title:[string,st
   const projects=groups[medium as keyof typeof groups];
   const filters=collection&&['portfolio','insights'].includes(section)&&(<form key={JSON.stringify(query)} className="filter" action={'/'+section}>
       <label>Search<input name="q" defaultValue={search}/></label><label>{section==='portfolio'?'Industry':'Category'}<select name="category" defaultValue={category}><option value="">All</option>{categories.map(label=><option key={label}>{label}</option>)}</select></label>
-      {section==='portfolio'&&<label>Service<select name="service" defaultValue={service}><option value="">All</option>{(list('SERVICE')).map(row=><option key={row.id} value={row.slug}>{row.title}</option>)}</select></label>}{section==='insights'&&<label>Tag<select name="tag" defaultValue={tag}><option value="">All</option>{Array.from(new Set((list('ARTICLE')).flatMap(row=>row.tags))).map(value=><option key={value}>{value}</option>)}</select></label>}<button className="button">Filter</button>{work&&<Link href="/portfolio">Reset</Link>}</form>);
+      {section==='portfolio'&&<label>Service<select name="service" defaultValue={service}><option value="">All</option>{(list('SERVICE')).map(row=><option key={row.id} value={row.slug}>{row.title}</option>)}</select></label>}{section==='insights'&&<label>Tag<select name="tag" defaultValue={tag}><option value="">All</option>{Array.from(new Set((list('ARTICLE')).flatMap(row=>row.tags))).map(value=><option key={value}>{value}</option>)}</select></label>}<button className="button">Filter</button>{work&&<Link href="/portfolio/" onClick={()=>setMedium("All work")}>Reset</Link>}</form>);
   return <div className={section==='games'?'dark games-library':work?'work-page':''}>{section==='games'?<header className="wrap library-intro">
-    <div><h1>Our games</h1><p>Set up a private Ludo room, take on a quiz bot or see when RummyBee launches.</p></div>
+    <div><h1>Our games</h1><p>Set up a private Ludo room, take on a quiz bot or check the RummyBee release status.</p></div>
     <PlayzyFoxLogo priority/>
   </header>:work?<header className="wrap studio-heading">
     <h1>Our work<span className="dot">.</span></h1>
@@ -73,7 +82,7 @@ export default function Section({section,title}:{section:string;title:[string,st
             <ul className="contact-steps">
               <li>Share your goals, timeline, and budget range.</li>
               <li>We review your brief and reply via email within 1–2 business days.</li>
-              <li>Pick a consultation slot or move straight to a scoped proposal.</li>
+              <li>Request a consultation or move straight to a scoped proposal.</li>
             </ul>
           </div>
           <div className="contact-links">
@@ -86,13 +95,12 @@ export default function Section({section,title}:{section:string;title:[string,st
         <div className="contact-form-panel">
           <span className="mono eyebrow">Project enquiry</span>
           <h2>Tell us about your project<span className="dot">.</span></h2>
-          <PublicForm action="enquiry" services={choices} selectedService={service} brief={query.brief?.slice(0,5000)} uploads={(siteConfig()).uploads}/>
+          <PublicForm action="enquiry" services={choices} selectedService={service} brief={query.brief?.slice(0,5000)}/>
         </div>
       </div>;
     })()}
     {section==='booking'&&<PublicForm action="booking" timeZone={timezone}/>}
 
-    {!item&&['privacy','terms'].includes(section)&&<p>For information about {section==='privacy'?'how submitted information is handled':'applicable terms'}, <Link className="text-link" href="/contact">contact the studio</Link>.</p>}
     {section==='maintenance'&&<p>Please check back shortly.</p>}
   </section></div>;
 }

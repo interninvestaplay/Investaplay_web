@@ -22,14 +22,15 @@ export function RummyCountdown(){
     tick();
     return ()=>window.clearTimeout(timer);
   },[]);
+  if(remaining===0)return <div className="bee-launch" role="status">RummyBee release update · Store link pending</div>;
   const seconds=remaining??0;
   const values=[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60];
   return <div className="bee-launch">
     <time dateTime={launch}>Launch date · 15 January 2027 · 12 AM IST</time>
-    {remaining!==0&&<div role="timer" aria-label="Time until RummyBee launch" className="bee-clock">
+    <div role="timer" aria-label="Time until RummyBee launch" className="bee-clock">
       {['Days','Hours','Minutes','Seconds'].map((label,i)=><span key={label}>
         <b>{remaining===null?'--':String(values[i]).padStart(2,'0')}</b>{label}
       </span>)}
-    </div>}
+    </div>
   </div>;
 }

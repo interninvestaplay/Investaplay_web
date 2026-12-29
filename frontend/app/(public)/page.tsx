@@ -1,9 +1,10 @@
+import {pageMeta} from '@/lib/seo';
 import {Walkthrough} from '@/components/walkthrough';
 import {Snowfall} from '@/components/snowfall';
 import {WorkGrid} from '@/components/work-grid';
 import {gameDestinations} from '@/lib/destinations';
 import {businessEmail,entry,list,textFields} from '@/lib/content';
-import {Sculpture} from '@/components/sculpture';
+import {HeroProducts} from '@/components/hero-products';
 import {ProductPanels} from '@/components/product-panels';
 import {Cards,Cta,PlayzyFoxLogo,RichText,Team} from '@/components/public';
 import {ProjectDraft,Showcase,TeamRail} from '@/components/home-tools';
@@ -11,6 +12,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {ArrowUpRight} from 'lucide-react';
 import './home.css';
+
+export const metadata = pageMeta(
+  '/',
+  'Web, App and Game Development',
+  'Meet Investaplay Studios, explore our websites and mobile games, and talk to our team about building your next app, game or software product.',
+);
 
 const disciplines=[
   {name:'Web & design',services:['web-development','ui-ux-design','custom-software'],image:'/work/land.webp',alt:'Terracrest land and development partnerships website',example:'Terracrest',url:'https://www.terracrestproperties.com/',copy:'A landowner looking for a development partner needs a different starting point from someone buying a home. We built a separate site for each.'},
@@ -39,9 +46,8 @@ export default async function Home() {
   return <div className="studio-home">
     <section className="wrap hero">
       <Snowfall/>
-      <div className="hero-grid" aria-hidden="true"/>
       <div className="hero-label mono">Design &amp; engineering studio</div>
-      <Sculpture/>
+      <HeroProducts/>
       <h1 className="display hero-display">{hero?<span className="hero-line"><span>{hero.title}{!/[.!?]$/.test(hero.title)&&<span className="dot">.</span>}</span></span>:<><span className="hero-line"><span>Build Beyond</span></span>{' '}<span className="hero-line"><span><span className="outline">Ordinary</span><span className="dot">.</span></span></span></>}</h1>
       <div className="hero-lower"><div><p className="lead">{hero?.summary||'We build websites, apps and custom software for businesses worldwide. We also create 2D and 3D games, AR apps and VR experiences.'}</p>
       <div className="actions"><Cta href="#start-project">{values.primaryCta||'Start a project'}</Cta><Cta href="#selected-work" ghost>{values.workCta||'Explore our work'}</Cta></div></div></div>

@@ -1,3 +1,4 @@
+import {teamProfiles} from '@/lib/team';
 import {projectUrl} from '@/lib/destinations';
 import {isMediaUrl} from '@/lib/api';
 import Link from 'next/link';
@@ -44,41 +45,19 @@ export function JsonLd({value}:{value:Record<string,unknown>}) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(value).replace(/</g,'\\u003c')}}/>;
 }
 
-const coreTeam = [
-  {name:'Rajesh Chaudhary', linkedin:'https://www.linkedin.com/in/rajeshchaudhary12/', role:'CEO & Founder', photo:'/team/rajesh.webp', position:'50% 50%'},
-  {name:'Rohit Kumar', linkedin:'https://www.linkedin.com/in/rohit-kumar-51749b175/', role:'Lead Software Developer', photo:'/team/rohit.webp', position:'50% 45%'},
-  {name:'Vishal Yadav', linkedin:'https://www.linkedin.com/in/vishal-yadav-050b39188/', role:'Senior Unity Developer', photo:'/team/vishal.webp', position:'50% 10%'},
-  {name:'Najmul Ansari', linkedin:'https://www.linkedin.com/in/niet-najmul071/', role:'Developer & Designer', photo:'/team/najmul.webp', position:'50% 42%'},
-  {name:'Manish Pandey', linkedin:'https://www.linkedin.com/in/manish-pandey-22b200250/', role:'Software Developer', photo:'/team/manish.webp', position:'50% 25%'},
-];
-
 export function Team({items,detailed=false}:{items:Content[];detailed?:boolean}) {
-  const byName = new Map(items.map(item=>[item.title.trim().toLowerCase(),item]));
-  const profiles = coreTeam.map(profile=>{
-    const key=profile.name.toLowerCase();
-    const member=byName.get(key);
-    byName.delete(key);
-    return {...profile,member};
-  });
-  for(const member of byName.values()){
-    profiles.push({name:member.title,role:'',photo:'',position:'',linkedin:'',member});
-  }
   return <section id="team" className="section studio-team">
     <h2>Core Team<span className="dot">.</span></h2>
-    <div className="people-grid">{profiles.map(({name,role,photo,position,linkedin:profileLinkedIn,member})=>{
-      const fields=textFields(member?.fields??null);
-      const uploaded=isMediaUrl(fields.image||'');
-      const src=uploaded?fields.image:photo;
-      const linkedin=safeUrl(fields.linkedin,['linkedin.com','www.linkedin.com'])||profileLinkedIn;
+    <div className="people-grid">{teamProfiles(items).map(({name,slug,role,src,position,alt,linkedin,member})=>{
       return <article key={name} aria-label={name}>
-        <div className="team-portrait" tabIndex={0} role="group" aria-label={name}>
-        {src ? <Image unoptimized src={src} alt={uploaded&&fields.imageAlt||name} width={640} height={640} style={{objectPosition:uploaded?undefined:position}}/>
+        <Link className="team-portrait member-link" href={`/team/${slug}/`} aria-label={role ? `View ${name}, ${role} profile` : `View ${name} profile`}>
+        {src ? <Image unoptimized src={src} alt={alt} width={640} height={640} style={{objectPosition:position}}/>
           : <div className="portrait-initials" aria-hidden="true">{name.trim().split(/\s+/).slice(0,2).map(word=>word[0]).join('')}</div>}
           <div className="team-caption">
             <h3>{name}</h3>
-            <strong>{fields.role||member?.category||role}</strong>
+            <strong>{role}</strong>
           </div>
-        </div>
+        </Link>
         {linkedin&&<p><a className="text-link" href={linkedin} aria-label={name+" on LinkedIn"}>
           <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
             <rect width="24" height="24" rx="1.8" fill="#0A66C2"/>

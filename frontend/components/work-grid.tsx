@@ -21,13 +21,13 @@ export function WorkGrid({items,featured=false}:{items:Content[];featured?:boole
     const cover=covers[item.slug];
     const upcoming=item.slug==='rummybee';
     const url=projectUrl(item);
-    const action=upcoming?'Launch countdown':isApp(item)?'Google Play':'Visit website';
+    const action=upcoming?'Release details':isApp(item)?'Google Play':'Visit website';
     const title=item.title.replace(' | ',' / ');
     return <article className="project-entry" key={item.id}>
       {cover?<WebsitePreview src={cover} title={item.title} eager={i<2}/>:<div className={'work-cover '+item.slug}>
-        {item.slug==='ludolion'?<div className="work-phones">{(featured?[1,4]:[2,3]).map(n=><Image key={n} src={'/ludolion/'+n+'.webp'} width={337} height={592} alt=""/>)}</div>:
-          item.slug==='quizzyfox'?<div className="work-phones">{['home','quiz'].map(screen=><Image key={screen} src={'/quizzyfox/'+screen+'.jpeg'} width={720} height={1600} alt=""/>)}</div>:
-          upcoming?<Image src="/rummybee.jpeg" width={1280} height={720} alt=""/>:item.title}
+        {item.slug==='ludolion'?<div className="work-phones">{(featured?[1,4]:[2,3]).map(n=><Image key={n} src={'/ludolion/'+n+'.webp'} width={337} height={592} alt="" loading={i<2?'eager':'lazy'} decoding={i<2?'sync':'async'}/>)}</div>:
+          item.slug==='quizzyfox'?<div className="work-phones">{['home','quiz'].map(screen=><Image key={screen} src={'/quizzyfox/'+screen+'.jpeg'} width={720} height={1600} alt="" loading={i<2?'eager':'lazy'} decoding={i<2?'sync':'async'}/>)}</div>:
+          upcoming?<Image src="/rummybee.jpeg" width={1280} height={720} alt="" loading={i<2?'eager':'lazy'} decoding={i<2?'sync':'async'}/>:item.title}
       </div>}
       <div className="work-caption">
         <div><span className="mono">{item.category}</span>

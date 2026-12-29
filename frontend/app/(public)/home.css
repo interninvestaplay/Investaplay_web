@@ -1,14 +1,12 @@
 .studio-home {
   --space: clamp(56px, 6vw, 96px);
-  --night: #080717;
-  --violet: #a895ff;
   background: #faf9f6;
   color: #151426;
 }
 .studio-home .hero {
   padding-block: clamp(40px, 4vw, 70px) var(--space);
   grid-template-rows: auto auto auto;
-  background: radial-gradient(ellipse at 76% 44%, #28205d 0%, transparent 44%), var(--night);
+  background: radial-gradient(ellipse at 76% 44%, #272339 0%, transparent 44%), var(--night);
 }
 .studio-home .hero-label {
   display: flex;
@@ -58,7 +56,7 @@
 @media (max-width: 950px) {
   .studio-home .hero {
     padding-bottom: 32px;
-    background: radial-gradient(ellipse at 60% 72%, #28205d, transparent 48%), var(--night);
+    background: radial-gradient(ellipse at 60% 72%, #272339, transparent 48%), var(--night);
   }
   .studio-home .hero-label,
   .studio-home .hero-display {

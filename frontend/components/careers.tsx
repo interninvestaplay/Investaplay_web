@@ -15,8 +15,8 @@ function Application({job}:{job?:Content}){
       <Link className="studio-action" href="/portfolio">Explore our projects <ArrowUpRight size={17}/></Link>
     </div>
     <details>
-      <summary>Preview the application form</summary>
-      <p><strong>Demo only.</strong> Nothing is sent or saved. Please use sample details and a test PDF.</p>
+      <summary>{job?'Apply for this role':'Introduce yourself'}</summary>
+
       <PublicForm action="application" jobSlug={job?.slug}/>
     </details>
   </section>
@@ -59,11 +59,11 @@ export function Careers({jobs,categories,search,category,uploads}:{jobs:Content[
         {jobs.map(job=><Link href={'/careers/'+job.slug} key={job.id} className={styles.role}>
           <div><span className="mono">{job.category}</span><h3>{job.title}</h3></div>
           <span><MapPin size={17}/>{textFields(job.fields).location||'Location to be confirmed'}</span>
-          {job.summary.startsWith('Sample opening')&&<small>Sample role</small>}
+
           <ArrowUpRight aria-label="View role"/>
         </Link>)}
         {!jobs.length&&<p>{search||category?'No roles match these filters.':'There are no roles listed right now.'}</p>}
-        {jobs.length>0&&jobs.every(job=>job.summary.startsWith('Sample opening'))&&<p>These examples show the kind of work we do. We have no active openings listed here.</p>}
+
       </section>
       {uploads?<Application/>:<Link href="/contact">Contact the studio</Link>}
     </div>
@@ -79,7 +79,7 @@ export function CareerDetail({job,uploads}:{job:Content;uploads:boolean}){
         <p>{job.category} {fields.location&&' / '+fields.location} {fields.employment&&' / '+fields.employment}</p>
       </div>
       <div><p>{job.summary}</p>
-        {job.summary.startsWith('Sample opening')&&<strong>This role is an example. Applications are closed.</strong>}
+
       </div>
     </div></header>
     <div className="wrap">
